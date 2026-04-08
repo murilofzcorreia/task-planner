@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
 import { useAuth } from './hooks/useAuth'
 import LoginPage from './pages/LoginPage'
 import DashboardPage from './pages/DashboardPage'
@@ -18,13 +19,16 @@ export default function App() {
   if (!user) return <LoginPage />
 
   return (
-    <Layout>
-      <Routes>
-        <Route path="/"        element={<Navigate to="/dashboard" replace />} />
-        <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/tasks"   element={<TasksPage />} />
-        <Route path="/charts"  element={<ChartsPage />} />
-      </Routes>
-    </Layout>
+    <>
+      <Layout>
+        <Routes>
+          <Route path="/"        element={<Navigate to="/dashboard" replace />} />
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/tasks"   element={<TasksPage />} />
+          <Route path="/charts"  element={<ChartsPage />} />
+        </Routes>
+      </Layout>
+      <Analytics />
+    </>
   )
 }
