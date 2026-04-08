@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import { useAuth } from './hooks/useAuth'
 import LoginPage from './pages/LoginPage'
 import DashboardPage from './pages/DashboardPage'
@@ -25,6 +26,7 @@ export default function App() {
         <Route path="/tasks"   element={<TasksPage />} />
         <Route path="/charts"  element={<ChartsPage />} />
       </Routes>
+      <SpeedInsights />
     </Layout>
   )
 }
