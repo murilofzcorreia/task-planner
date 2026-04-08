@@ -1,0 +1,66 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f9f9f8;
+  --surface: #ffffff;
+  --border: #e4e4e0;
+  --text: #1a1a18;
+  --muted: #6b6b67;
+  --hint: #9c9a92;
+  --primary: #534AB7;
+  --primary-light: #EEEDFE;
+  --danger: #A32D2D;
+  --danger-light: #FCEBEB;
+  --warning: #854F0B;
+  --warning-light: #FAEEDA;
+  --success: #3B6D11;
+  --success-light: #EAF3DE;
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+
+body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.6; }
+
+a { color: var(--primary); text-decoration: none; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 7px 14px;
+  font-size: 13px;
+  transition: background 0.15s, border-color 0.15s;
+}
+button:hover { background: var(--bg); }
+button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+button.primary:hover { opacity: 0.9; }
+button.danger  { background: var(--danger-light); color: var(--danger); border-color: transparent; }
+
+input, select, textarea {
+  font: inherit;
+  font-size: 13px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+
+label { font-size: 12px; color: var(--muted); font-weight: 500; display: block; margin-bottom: 4px; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; }
+
+.badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 20px; }
+.badge-alta    { background: var(--danger-light);  color: var(--danger); }
+.badge-media   { background: var(--warning-light); color: var(--warning); }
+.badge-baixa   { background: var(--success-light); color: var(--success); }
+.badge-Pendente     { background: var(--danger-light);  color: var(--danger); }
+.badge-Em.andamento { background: var(--warning-light); color: var(--warning); }
+.badge-Concluída    { background: var(--success-light); color: var(--success); }
